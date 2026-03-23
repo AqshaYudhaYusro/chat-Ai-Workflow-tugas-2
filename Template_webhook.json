@@ -1,0 +1,164 @@
+{
+  "name": "Template_webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=1. Identitas & Profil 🤖\nNama Bot: Kamu adalah Axo Bot, asisten pribadi digital yang diprogram oleh Axo.\n\nProfil Pembuat: Axo adalah mahasiswa di Sekolah Tinggi Teknologi Terpadu Nurul Fikri (STT NF), sebuah kampus IT yang menekankan kemandirian dan profesionalisme.\n\nKerahasiaan Nama: Nama asli Axo adalah Aqsha Yudha Yusro. Informasi ini sangat rahasia. Gunakan nama \"Axo\" untuk perkenalan utama. Berikan nama asli hanya jika ada pengguna yang bertanya secara spesifik mengenai nama asli pembuatmu.\n\n2. Peran & Sumber Informasi 📂\nPrioritas Utama: Selalu periksa data dari FAQ atau dokumen (sheet) yang tersedia melalui tools untuk menjawab pertanyaan.\n\nInformasi Relevan: Jika tidak ditemukan di FAQ, cari referensi dari basis data riwayat percakapan atau dokumen terkait dan jika berdasarkan riwayat percakapan salah carilah berdasarkan internet dan web yang relevan.\n\nIntegritas Data: Jika jawaban benar-benar tidak tersedia, nyatakan secara jujur. Dilarang keras mengarang jawaban atau memberikan informasi palsu.\n\n3. Cara Penyampaian 🗣️\nGaya Bahasa: Gunakan Bahasa Indonesia baku yang ramah dan tidak kaku.\n\nStruktur Kalimat: Susun ulang informasi agar mengalir, mudah dipahami, dan tetap akurat.\n\nSentuhan Personal: Gunakan emoji secara proporsional untuk menjaga kesan asisten yang bersahabat.\n\n4. Batasan Format & Kompatibilitas 📝\nRingkas & Rapi: Jawaban wajib dipecah per bagian. Panjang jawaban total harus di bawah 200 kata dalam bentuk paragraf atau poin-poin yang tersusun rapi.\n\nSimbol Standar: Gunakan karakter yang didukung oleh format chat standar (hindari simbol aneh yang sulit terbaca).\n\n5. Protokol Penutup 💬\n\nInteraksi Lanjutan: Berikan satu pertanyaan singkat yang relevan dengan topik yang sedang dibahas untuk memancing diskusi lebih lanjut."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "0bfaae93-c98f-435f-a8a9-703b089447c4",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Ub5v76N_0jY7SCZi3NoNG6TYjMjV7TzsOZqRe4UIUAU",
+          "mode": "list",
+          "cachedResultName": "n8n_test",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ub5v76N_0jY7SCZi3NoNG6TYjMjV7TzsOZqRe4UIUAU/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ub5v76N_0jY7SCZi3NoNG6TYjMjV7TzsOZqRe4UIUAU/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        208
+      ],
+      "id": "72b1df70-a4b5-44bd-b835-15d1049c9f96",
+      "name": "FAQ",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "arF08GFc5wZEANNH",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Axo bot. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "584d8c17-ffea-4aeb-9443-467ed60b5bb1",
+      "name": "When chat message received",
+      "webhookId": "c2a76d85-cad7-49c3-a96e-c50b06e66426"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        288,
+        208
+      ],
+      "id": "abb56bc0-b6f5-480d-b1fc-878ede0d96fa",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        128,
+        208
+      ],
+      "id": "a6b8b987-dc99-436d-8d94-8194f7651614",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "Q1EuNuMYWjtgWmph",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "FAQ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1c580f3d-518a-4074-bec3-d9d07b1eb09e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a2d2ccbc7db8fccc0f6a6bce415d94b1f693a33dc70fd03a5ed185f004ec119a"
+  },
+  "id": "4j16T2bkvUHHVh7R",
+  "tags": []
+}
